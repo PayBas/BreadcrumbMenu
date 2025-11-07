@@ -256,7 +256,7 @@ class listener implements EventSubscriberInterface
 		while (current($list) !== false)
 		{
 			$next = next($list);
-			if (!($tree['forum_id'] == $next['parent_id']))
+			if (!is_array($next) || !($tree['forum_id'] == $next['parent_id']))
 			{
 				// The current node isn't our child, so we backwards and we return the current tree
 				prev($list);
